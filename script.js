@@ -8,6 +8,7 @@ const totalStudents = document.getElementById('total-students');
 const classAverage = document.getElementById('class-average');
 const highestScore = document.getElementById('highest-score');
 const lowestScore = document.getElementById('lowest-score');
+const gradeFilter = document.getElementById('grade-filter');
 
 let students = [];
 
@@ -123,4 +124,16 @@ nameInput.addEventListener('keydown', (e) => {
 
 scoreInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') addStudent();
+});
+
+// Filter by Grade
+gradeFilter.addEventListener('change', () => {
+  const selected = gradeFilter.value;
+
+  if (selected === 'all') {
+    renderList(students);
+  } else {
+    const filtered = students.filter(student => student.grade === selected);
+    renderList(filtered);
+  }
 });
