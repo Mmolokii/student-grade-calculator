@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Grade Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <div class="container">
+
+      <!-- Header -->
+      <header>
+        <h1>Student Grade Calculator</h1>
+        <p>Add students and track their performance</p>
+      </header>
+
+      <!-- Input Form -->
+      <section class="form-section">
+        <h2>Add Student</h2>
+        <div class="form-group">
+          <input type="text" id="student-name" placeholder="Student name" />
+          <input type="number" id="student-score" placeholder="Score (0-100)" min="0" max="100" />
+          <button id="add-btn">Add Student</button>
+        </div>
+        <p id="error-msg" class="error hidden"></p>
+      </section>
+
+      <!-- Stats Panel -->
+      <section class="stats-section">
+        <h2>Class Statistics</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Students</span>
+            <span class="stat-value" id="total-students">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Average</span>
+            <span class="stat-value" id="class-average">--</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Highest</span>
+            <span class="stat-value" id="highest-score">--</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Lowest</span>
+            <span class="stat-value" id="lowest-score">--</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student List -->
+      <section class="list-section">
+        <div class="list-header">
+          <h2>Students</h2>
+          <!-- Filter -->
+          <select id="grade-filter">
+            <option value="all">All Grades</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="F">F</option>
+          </select>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Score</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody id="student-list">
+          </tbody>
+        </table>
+
+        <p id="empty-msg" class="empty-msg">No students added yet.</p>
+
+      </section>
+
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
