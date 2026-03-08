@@ -4,6 +4,10 @@ const addBtn = document.getElementById('add-btn');
 const errorMsg = document.getElementById('error-msg');
 const studentList = document.getElementById('student-list');
 const emptyMsg = document.getElementById('empty-msg');
+const totalStudents = document.getElementById('total-students');
+const classAverage = document.getElementById('class-average');
+const highestScore = document.getElementById('highest-score');
+const lowestScore = document.getElementById('lowest-score');
 
 let students = [];
 
@@ -64,6 +68,7 @@ function addStudent() {
   nameInput.focus();
 
   renderList(students);
+  updateStats();
 }
 
 // Render List 
@@ -86,6 +91,27 @@ function renderList(data) {
     `;
     studentList.appendChild(row);
   });
+}
+
+// Update Stats
+function updateStats() {
+  if (students.length === 0) {
+    totalStudents.textContent = '0';
+    classAverage.textContent = '--';
+    highestScore.textContent = '--';
+    lowestScore.textContent = '--';
+    return;
+  }
+
+  const scores = students.map(student => student.score);
+  const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
+  const highest = Math.max(...scores);
+  const lowest = Math.min(...scores);
+
+  totalStudents.textContent = students.length;
+  classAverage.textContent = average.toFixed(1);
+  highestScore.textContent = highest;
+  lowestScore.textContent = lowest;
 }
 
 // Event Listeners
