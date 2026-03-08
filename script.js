@@ -1,0 +1,100 @@
+const nameInput = document.getElementById('student-name');
+const scoreInput = document.getElementById('student-score');
+const addBtn = document.getElementById('add-btn');
+const errorMsg = document.getElementById('error-msg');
+const studentList = document.getElementById('student-list');
+const emptyMsg = document.getElementById('empty-msg');
+
+let students = [];
+
+// Calculate grade symbol
+function getGrade(score){
+  if (score >= 90) return 'A';
+  if (score >= 80) return 'B';
+  if (score >= 70) return 'C';
+  if (score >= 60) return 'D';
+  return 'F';
+}
+
+// Validate input
+function validateInputs(name, score) {
+  if (name.trim() === '') {
+    showError('Please enter a student name.')
+    return false;
+  }
+
+  if (score === '' || isNaN(score) || score < 0 || score > 100) {
+    showError('Please enter a valid score between 0 and 100.');
+    return false;
+  }
+  return true;
+}
+
+// Show/Hide error
+function showError(message) {
+  errorMsg.textContent = message;
+  error.classList.remove('hidden');
+}
+
+function clearError() {
+  errorMsg.textContent = '';
+  errorMsg.classList.add('hidden');
+} 
+
+// Add student
+function addStudent() {
+  const name = nameInput.value;
+  const score = Number(scoreInput.value);
+
+  if (!validateInputs(name, score)) return;
+
+  clearError();
+
+  const student = {
+    id: Date.now(),
+    name: name.trim(),
+    score: score,
+    grade: getGrade(score)
+  };
+
+  students.push(student);
+
+  nameInput.value = '';
+  scoreInput.value = '';
+  nameInput.focus();
+
+  renderList(students);
+}
+
+// Render List 
+function renderList(data) {
+  studentList.innerHTML = '';
+
+  if (data.length === 0) {
+    emptyMsg.classList.remove('hidden');
+    return;
+  }
+
+  emptyMsg.classList.add('hidden');
+
+  data.forEach(student => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${student.name}</td>
+      <td>${student.score}</td>
+      <td><span class="grade-badge grade-${student.grade}">${student.grade}</span></td>
+    `;
+    studentList.appendChild(row);
+  });
+}
+
+// Event Listeners
+addBtn.addEventListener('click', addStudent);
+
+nameInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') addStudent();
+});
+
+scoreInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') addStudent();
+});
